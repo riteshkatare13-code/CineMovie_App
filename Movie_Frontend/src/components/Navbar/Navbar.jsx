@@ -1,36 +1,23 @@
-
 import { Fragment, useState } from "react";
 import "./Navbar.css";
 import { Link } from "react-router-dom";
 
 export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
-
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedGenre, setSelectedGenre] = useState("all");
   const [selectedRating, setSelectedRating] = useState("all");
   const [searchText, setSearchText] = useState("");
 
   const handleFilterChange = (type, value) => {
-    let filters = {
-      year: selectedYear,
-      genre: selectedGenre,
-      rating: selectedRating
+    const filters = {
+      year: type === "year" ? value : selectedYear,
+      genre: type === "genre" ? value : selectedGenre,
+      rating: type === "rating" ? value : selectedRating
     };
 
-    if (type === "year") {
-      setSelectedYear(value);
-      filters.year = value;
-    }
-
-    if (type === "genre") {
-      setSelectedGenre(value);
-      filters.genre = value;
-    }
-
-    if (type === "rating") {
-      setSelectedRating(value);
-      filters.rating = value;
-    }
+    if (type === "year") setSelectedYear(value);
+    if (type === "genre") setSelectedGenre(value);
+    if (type === "rating") setSelectedRating(value);
 
     if (onFilterChange) {
       onFilterChange(filters);
@@ -39,7 +26,6 @@ export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
 
   const handleSearch = (e) => {
     e.preventDefault();
-
     if (onSearch) {
       onSearch(searchText);
     }
@@ -49,7 +35,6 @@ export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
     <Fragment>
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
         <div className="container-fluid">
-
           {/* Brand Logo */}
           <Link className="navbar-brand" to="/">
             CINEMOVIE
@@ -68,26 +53,19 @@ export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
             <span className="navbar-toggler-icon"></span>
           </button>
 
-          <div
-            className="collapse navbar-collapse"
-            id="navbarTogglerDemo02"
-          >
-
+          <div className="collapse navbar-collapse" id="navbarTogglerDemo02">
             {/* Filters */}
             <div className="navbar-filters ms-auto">
-
               {/* Year Dropdown */}
               <select
                 className="form-select filter-dropdown"
+                aria-label="Filter by Year"
                 value={selectedYear}
-                onChange={(e) =>
-                  handleFilterChange("year", e.target.value)
-                }
+                onChange={(e) => handleFilterChange("year", e.target.value)}
               >
                 <option value="all">All Years</option>
-
                 {years.map((year) => (
-                  <option key={year} value={year}>
+                  <option key={year} value={String(year)}>
                     {year}
                   </option>
                 ))}
@@ -96,10 +74,9 @@ export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
               {/* Genre Dropdown */}
               <select
                 className="form-select filter-dropdown"
+                aria-label="Filter by Genre"
                 value={selectedGenre}
-                onChange={(e) =>
-                  handleFilterChange("genre", e.target.value)
-                }
+                onChange={(e) => handleFilterChange("genre", e.target.value)}
               >
                 <option value="all">All Genres</option>
                 <option value="Action">Action</option>
@@ -119,10 +96,9 @@ export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
               {/* Rating Dropdown */}
               <select
                 className="form-select filter-dropdown"
+                aria-label="Filter by Rating"
                 value={selectedRating}
-                onChange={(e) =>
-                  handleFilterChange("rating", e.target.value)
-                }
+                onChange={(e) => handleFilterChange("rating", e.target.value)}
               >
                 <option value="all">All Ratings</option>
                 <option value="9">9+ IMDb</option>
@@ -131,7 +107,6 @@ export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
                 <option value="6">6+ IMDb</option>
                 <option value="5">5+ IMDb</option>
               </select>
-
             </div>
 
             {/* Search */}
@@ -142,17 +117,15 @@ export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
                 placeholder="Search movies..."
                 aria-label="Search"
                 value={searchText}
-                onChange={(e) => setSearchText(e.target.value)}
+                onChange={(e) => {
+                  setSearchText(e.target.value);
+                  if (onSearch) onSearch(e.target.value);
+                }}
               />
-
-              <button
-                className="btn btn-primary"
-                type="submit"
-              >
+              <button className="btn btn-primary" type="submit">
                 Search
               </button>
             </form>
-
           </div>
         </div>
       </nav>

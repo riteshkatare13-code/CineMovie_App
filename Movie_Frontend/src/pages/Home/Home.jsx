@@ -1,37 +1,91 @@
-import { Fragment } from "react"
-import { Navbar } from "../../components/Navbar/Navbar"
-import MovieCard from "../../components/MovieCard"
-import { useEffect } from "react"
-import { useDispatch, useSelector } from "react-redux"
-import { getMovies } from "../../api/movies"
-import Grid from '@mui/material/Grid';
-import Box from '@mui/material/Box';
-
+import { Fragment, useEffect, useState, useMemo } from "react";
+import { Navbar } from "../../components/Navbar/Navbar";
+import MovieCard from "../../components/MovieCard";
+import { useDispatch, useSelector } from "react-redux";
+import { getMovies, getYears } from "../../api/movies";
+import Grid from "@mui/material/Grid";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 
 export const Home = () => {
+  const dispatch = useDispatch();
+  const { movies } = useSelector((state) => state.movies);
 
-    const dispatch = useDispatch();
+  const [years, setYears] = useState([]);
+  const [filters, setFilters] = useState({
+    year: "all",
+    genre: "all",
+    rating: "all"
+  });
+  const [searchQuery, setSearchQuery] = useState("");
 
-    const { movies } = useSelector(state => state.movies);
+  useEffect(() => {
+    const loadYears = async () => {
+      const availableYears = await getYears();
+      setYears(availableYears);
+    };
+    loadYears();
+  }, []);
 
-    console.log(movies);
+  useEffect(() => {
+    dispatch(getMovies(filters.year));
+  }, [dispatch, filters.year]);
 
-    useEffect(() => {
-        dispatch(getMovies());
-    }, [])
+  const filteredMovies = useMemo(() => {
+    if (!movies?.length) return [];
 
-    return(
-        <Fragment>
-            <Navbar />
+    return movies.filter((movie) => {
+      if (!movie.poster || !movie.director) return false;
 
-            <Box sx={{ flexGrow: 1 }}>
-                <Grid container spacing={2}>
-                    {
-                        movies?.length > 0 && movies.map(movie => <MovieCard  key={movie.imdbId}  movie={movie}/>)
-                    }
-                </Grid>
-            </Box>
-        </Fragment>
-    )
-}
+      if (
+        filters.genre !== "all" &&
+        !movie.genres?.includes(filters.genre)
+      ) {
+        return false;
+      }
 
+      if (
+        filters.rating !== "all" &&
+        Number(movie.imdbRating) < Number(filters.rating)
+      ) {
+        return false;
+      }
+
+      if (searchQuery.trim() !== "") {
+        const q = searchQuery.toLowerCase();
+        const matchesTitle = movie.title?.toLowerCase().includes(q);
+        const matchesDirector = movie.director?.toLowerCase().includes(q);
+        if (!matchesTitle && !matchesDirector) return false;
+      }
+
+      return true;
+    });
+  }, [movies, filters.genre, filters.rating, searchQuery]);
+
+  return (
+    <Fragment>
+      <Navbar
+        years={years}
+        onFilterChange={(updatedFilters) => setFilters(updatedFilters)}
+        onSearch={(text) => setSearchQuery(text)}
+      />
+
+      <Box sx={{ flexGrow: 1, p: 3 }}>
+        {filteredMovies.length > 0 ? (
+          <Grid container spacing={3}>
+            {filteredMovies.map((movie) => (
+              <MovieCard key={movie.imdbId} movie={movie} />
+            ))}
+          </Grid>
+        ) : (
+          <Typography
+            variant="h6"
+            sx={{ color: "white", textAlign: "center", mt: 5 }}
+          >
+            Loading or no movies match your filters...
+          </Typography>
+        )}
+      </Box>
+    </Fragment>
+  );
+};

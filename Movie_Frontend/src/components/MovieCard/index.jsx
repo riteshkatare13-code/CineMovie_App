@@ -6,21 +6,25 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-import Chip from '@mui/material/Chip';
-import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Grid';
 
 export default function MovieCard({ movie }) {
-  const { title, imdbRating, runtimeMinutes, genres, director, poster } = movie;
+  const { title, director, poster } = movie;
 
   return (
-    <Grid size={3}>
+    <Grid size={{ xs: 12, sm: 6, md: 3, lg: 2.4 }}>
       <Card
         sx={{
-          maxWidth: 345,
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
+          borderRadius: 2,
+          overflow: 'hidden',
+          transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+          '&:hover': {
+            transform: 'translateY(-4px)',
+            boxShadow: 6,
+          },
         }}
       >
         <CardMedia
@@ -33,17 +37,38 @@ export default function MovieCard({ movie }) {
             objectFit: 'cover',
           }}
         />
-        <CardContent sx={{ flexGrow: 1 }}>
-          <Typography gutterBottom variant="h5" component="div">
+        <CardContent sx={{ flexGrow: 1, p: 1.5, pb: 0.5 }}>
+          <Typography
+            variant="subtitle1"
+            component="div"
+            sx={{
+              fontWeight: 600,
+              lineHeight: 1.25,
+              display: '-webkit-box',
+              WebkitLineClamp: 1,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+              mb: 0.5,
+            }}
+          >
             {title}
           </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Directed By : {director}
+          <Typography
+            variant="caption"
+            sx={{
+              color: 'text.secondary',
+              display: '-webkit-box',
+              WebkitLineClamp: 1,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+            }}
+          >
+            Directed By: {director}
           </Typography>
         </CardContent>
-        <CardActions>
-          <IconButton aria-label="add to favorites">
-            <FavoriteIcon />
+        <CardActions sx={{ px: 1, py: 0.5, justifyContent: 'space-between' }}>
+          <IconButton size="small" aria-label="add to favorites">
+            <FavoriteIcon fontSize="small" />
           </IconButton>
           <Button size="small">Learn More</Button>
         </CardActions>
