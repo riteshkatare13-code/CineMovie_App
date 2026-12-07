@@ -38,6 +38,7 @@ body {
 .navbar > .container-fluid {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   width: 100%;
   padding: 0;
@@ -51,41 +52,46 @@ body {
   letter-spacing: -1.5px;
   text-decoration: none;
   white-space: nowrap;
-  margin: 0 35px 0 0 !important;
+  margin: 0 24px 0 0 !important;
   background: linear-gradient(100deg, #ff4d8d, #a855f7, #38bdf8);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* HAMBURGER */
+/* HAMBURGER (Hidden on desktop) */
 .navbar-toggler {
+  display: none;
+  background: transparent !important;
   border: 1px solid #39445e !important;
   border-radius: 8px;
   padding: 7px 10px;
   margin-left: auto;
+  cursor: pointer;
 }
 
 .navbar-toggler:focus {
   box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+  outline: none;
 }
 
 .navbar-toggler-icon {
-  filter: brightness(0) invert(1);
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://w3.org' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
 }
 
 /* NAVBAR CONTENT */
 .navbar-collapse {
+  display: flex;
   align-items: center;
-}
-
-@media (min-width: 992px) {
-  .navbar-collapse {
-    display: flex !important;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
-    gap: 14px;
-  }
+  justify-content: flex-end;
+  gap: 12px;
+  flex: 1;
 }
 
 /* FILTERS */
@@ -97,7 +103,7 @@ body {
 }
 
 .filter-dropdown {
-  width: 135px;
+  width: 130px;
   height: 42px;
   padding: 0 12px;
   background-color: #111a2e !important;
@@ -113,11 +119,12 @@ body {
 .filter-dropdown:focus {
   border-color: #a855f7 !important;
   box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15) !important;
+  outline: none;
 }
 
 .filter-dropdown option {
   background: #111a2e;
-  color: white;
+  color: #fff;
 }
 
 /* SEARCH */
@@ -130,7 +137,7 @@ body {
 }
 
 .navbar-search .form-control {
-  width: 240px;
+  width: 220px;
   height: 42px;
   padding: 0 14px;
   background: #111a2e !important;
@@ -162,6 +169,7 @@ body {
   font-weight: 600;
   font-size: 14px;
   white-space: nowrap;
+  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -231,7 +239,15 @@ body {
     padding: 12px 22px !important;
   }
 
+  .navbar-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .navbar-collapse {
+    flex-direction: column;
+    align-items: stretch;
     flex-basis: 100%;
     width: 100%;
     padding-top: 18px;

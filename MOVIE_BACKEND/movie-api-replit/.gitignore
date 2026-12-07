@@ -1,0 +1,5 @@
+node_modules/
+.env
+data/movies-by-year.json
+data/omdb-cache.json
+*.tmp

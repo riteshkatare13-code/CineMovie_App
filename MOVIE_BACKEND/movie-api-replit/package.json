@@ -1,0 +1,15 @@
+{
+  "name": "yearly-imdb-top250-api",
+  "version": "1.0.0",
+  "description": "REST API for the top 250 highest-rated movies per release year",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:data": "node build-data.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "csv-parse": "^5.6.0",
+    "express": "^4.21.2"
+  }
+}
