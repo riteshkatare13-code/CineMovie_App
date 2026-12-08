@@ -1,12 +1,20 @@
 import { Fragment, useState } from "react";
-import "./Navbar.css";
+import { styled } from '@mui/material/styles';
+import IconButton from '@mui/material/IconButton';
+import Badge, { badgeClasses } from '@mui/material/Badge';
+import FavoriteIcon from '@mui/icons-material/Favorite';
 import { Link } from "react-router-dom";
+import { useFavorites } from '../../context/FavouriteContext'; 
+import "./Navbar.css";
 
 export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedGenre, setSelectedGenre] = useState("all");
   const [selectedRating, setSelectedRating] = useState("all");
   const [searchText, setSearchText] = useState("");
+
+  const { favorites } = useFavorites();
+ 
 
   const handleFilterChange = (type, value) => {
     const filters = {
@@ -56,6 +64,8 @@ export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
           <div className="collapse navbar-collapse" id="navbarTogglerDemo02">
             {/* Filters */}
             <div className="navbar-filters ms-auto">
+
+              
               {/* Year Dropdown */}
               <select
                 className="form-select filter-dropdown"
@@ -126,6 +136,17 @@ export const Navbar = ({ years = [], onFilterChange, onSearch }) => {
                 Search
               </button>
             </form>
+
+            <IconButton
+              component={Link}
+              to="/favorites"
+              aria-label="view favorites"
+              sx={{ color: "white", ml: 2 }}
+            >
+              <Badge badgeContent={favorites.length} color="error">
+                <FavoriteIcon />
+              </Badge>
+            </IconButton>
           </div>
         </div>
       </nav>

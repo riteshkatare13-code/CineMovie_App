@@ -11,9 +11,22 @@ import Grid from '@mui/material/Grid';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import StarIcon from '@mui/icons-material/Star';
+import Snackbar from '@mui/material/Snackbar';
+import Alert from '@mui/material/Alert';
+import { useState } from 'react';
+import { useFavorites } from '../../context/FavouriteContext';
 
 export default function MovieCard({ movie }) {
   const { title, director, poster, genres, imdbRating } = movie;
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const [toastOpen, setToastOpen] = useState(false);
+
+  const favorited = isFavorite(movie);
+
+  const handleAddToFavouriteClick = () => {
+    toggleFavorite(movie);
+    setToastOpen(true);
+  };
 
   return (
     <Grid size={{ xs: 12, sm: 6, md: 3, lg: 2.4 }}>
@@ -94,6 +107,7 @@ export default function MovieCard({ movie }) {
           >
             {title}
           </Typography>
+
           <Typography
             variant="caption"
             sx={{
@@ -115,12 +129,42 @@ export default function MovieCard({ movie }) {
         </CardContent>
 
         <CardActions sx={{ px: 1.5, py: 0.75, justifyContent: 'space-between' }}>
-          <IconButton size="small" aria-label="add to favorites" sx={{ ml: -0.5 }}>
+          <IconButton
+            size="small"
+            aria-label={favorited ? "remove from favorites" : "add to favorites"}
+            onClick={handleAddToFavouriteClick}
+            sx={{
+              ml: -0.5,
+              color: favorited ? 'error.main' : 'action.active',
+              transition: 'transform 0.15s ease',
+              '&:active': { transform: 'scale(1.3)' },
+            }}
+          >
             <FavoriteIcon fontSize="small" />
           </IconButton>
+
           <Button size="small">Learn More</Button>
         </CardActions>
       </Card>
+
+      {/* Instant UI Feedback Toast */}
+      <Snackbar
+        open={toastOpen}
+        autoHideDuration={2000}
+        onClose={() => setToastOpen(false)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+      >
+        <Alert
+          onClose={() => setToastOpen(false)}
+          severity={favorited ? "success" : "info"}
+          variant="filled"
+          sx={{ width: '100%' }}
+        >
+          {favorited
+            ? `Added "${title}" to Favorites`
+            : `Removed "${title}" from Favorites`}
+        </Alert>
+      </Snackbar>
     </Grid>
   );
 }
