@@ -26,7 +26,7 @@ Combine year and rating selections with instant genre filtering (`Action`, `Adve
 
 ### My Favorites View
 Dedicated view listing all saved movies with instant add/remove heart toggles and detailed modal triggers (`LEARN MORE`).
-![My Favorites Page](./assets/favorites.png)
+
 
 <img width="1535" height="742" alt="image" src="https://github.com/user-attachments/assets/d4eb85ca-2efd-4369-99ac-8a3f43d4c2fe" />
 
