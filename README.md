@@ -8,19 +8,28 @@ A full-stack movie discovery web application built with **React**, **Material UI
 
 ### Home & Yearly Movie Grid (`2023` Top Rated)
 Displays ranked movie cards with TMDB posters, IMDb rating badges, director credits, genre chips, favorite toggles, and a live favorites counter in the header.
-![CineMovie Home Grid](./assets/home-grid.png)
+
+<img width="1523" height="626" alt="image" src="https://github.com/user-attachments/assets/f82a695b-f8d2-42ea-b1f0-05c6c7c7f379" />
+
 
 ### Release Year Filter
 Browse IMDb rankings across decades (`All Years` or specific release years from `2026` down through historical releases).
-![Release Year Dropdown Filter](./assets/year-filter.png)
+
+<img width="1504" height="766" alt="image" src="https://github.com/user-attachments/assets/6b7e27e8-845e-4d9b-85d0-f1a70273f29f" />
+
 
 ### Multi-Genre Filter
 Combine year and rating selections with instant genre filtering (`Action`, `Adventure`, `Animation`, `Comedy`, `Crime`, `Drama`, `Fantasy`, `Horror`, `Mystery`, `Romance`, `Sci-Fi`, `Thriller`).
-![Genre Dropdown Filter](./assets/genre-filter.png)
+
+<img width="1534" height="751" alt="image" src="https://github.com/user-attachments/assets/aa0234ba-2035-4f05-85bd-96619d8643bd" />
+
 
 ### My Favorites View
 Dedicated view listing all saved movies with instant add/remove heart toggles and detailed modal triggers (`LEARN MORE`).
 ![My Favorites Page](./assets/favorites.png)
+
+<img width="1535" height="742" alt="image" src="https://github.com/user-attachments/assets/d4eb85ca-2efd-4369-99ac-8a3f43d4c2fe" />
+
 
 ---
 
