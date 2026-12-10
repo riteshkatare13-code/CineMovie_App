@@ -17,7 +17,7 @@ import { useState } from 'react';
 import { useFavorites } from '../../context/FavouriteContext';
 
 export default function MovieCard({ movie }) {
-  const { title, director, poster, genres, imdbRating } = movie;
+  const { title, director, poster, genres, imdbRating, imdbId } = movie;
   const { isFavorite, toggleFavorite } = useFavorites();
   const [toastOpen, setToastOpen] = useState(false);
 
@@ -26,6 +26,11 @@ export default function MovieCard({ movie }) {
   const handleAddToFavouriteClick = () => {
     toggleFavorite(movie);
     setToastOpen(true);
+  };
+
+  const onLearnMoreClick = () => {
+
+    window.open(`https://www.imdb.com/title/${imdbId}/`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -57,7 +62,6 @@ export default function MovieCard({ movie }) {
               display: 'block',
             }}
           />
-
           {imdbRating && (
             <Box
               sx={{
@@ -107,7 +111,6 @@ export default function MovieCard({ movie }) {
           >
             {title}
           </Typography>
-
           <Typography
             variant="caption"
             sx={{
@@ -120,7 +123,6 @@ export default function MovieCard({ movie }) {
           >
             Directed By: {director}
           </Typography>
-
           <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap', gap: 0.5 }}>
             {genres?.map((genre) => (
               <Chip key={genre} label={genre} size="small" />
@@ -131,7 +133,7 @@ export default function MovieCard({ movie }) {
         <CardActions sx={{ px: 1.5, py: 0.75, justifyContent: 'space-between' }}>
           <IconButton
             size="small"
-            aria-label={favorited ? "remove from favorites" : "add to favorites"}
+            aria-label={favorited ? 'remove from favorites' : 'add to favorites'}
             onClick={handleAddToFavouriteClick}
             sx={{
               ml: -0.5,
@@ -142,8 +144,9 @@ export default function MovieCard({ movie }) {
           >
             <FavoriteIcon fontSize="small" />
           </IconButton>
-
-          <Button size="small">Learn More</Button>
+          <Button size="small" onClick={onLearnMoreClick}>
+            Learn More
+          </Button>
         </CardActions>
       </Card>
 
@@ -156,13 +159,11 @@ export default function MovieCard({ movie }) {
       >
         <Alert
           onClose={() => setToastOpen(false)}
-          severity={favorited ? "success" : "info"}
+          severity={favorited ? 'success' : 'info'}
           variant="filled"
           sx={{ width: '100%' }}
         >
-          {favorited
-            ? `Added "${title}" to Favorites`
-            : `Removed "${title}" from Favorites`}
+          {favorited ? `Added "${title}" to Favorites` : `Removed "${title}" from Favorites`}
         </Alert>
       </Snackbar>
     </Grid>
